@@ -1,0 +1,384 @@
+{
+ "id": "ef2763adbb",
+ "status": "done",
+ "doc_ids": [
+  "ffdd423f3279",
+  "f22b7ce3604d",
+  "4c239d3ace37",
+  "3a728374bc10",
+  "4d2e1904a54e",
+  "38321549982a",
+  "351e12a7a3c3",
+  "698126fa18cf"
+ ],
+ "testset": [
+  {
+   "question": "Who built the Badshahi Mosque in Lahore and in which year?",
+   "reference": "The Badshahi Mosque in Lahore was built by the Mughal emperor Aurangzeb Alamgir in 1673.",
+   "language": "English",
+   "source_chunk": "3a728374bc10:0",
+   "doc_name": "urdu_lahore.pdf",
+   "page": 1
+  },
+  {
+   "question": "Data Science course mein Ayesha Khan ne final exam mein kitne marks hasil kiye?",
+   "reference": "85",
+   "language": "Roman Urdu",
+   "source_chunk": "ffdd423f3279:0",
+   "doc_name": "course_grades.csv",
+   "page": 1
+  },
+  {
+   "question": "Nimbus Technologies میں ریموٹ ورک کے لیے انٹرنز کو کتنے دن کی اجازت ہے؟",
+   "reference": "Interns are eligible for one remote day per week.",
+   "language": "Urdu",
+   "source_chunk": "351e12a7a3c3:0",
+   "doc_name": "remote_work_policy_v2.pdf",
+   "page": 1
+  },
+  {
+   "question": "What percentage of Pakistan's workforce is employed in agriculture?",
+   "reference": "Approximately 37 percent of Pakistan's workforce is employed in agriculture.",
+   "language": "English",
+   "source_chunk": "4d2e1904a54e:0",
+   "doc_name": "urdu_agriculture.docx",
+   "page": 1
+  },
+  {
+   "question": "Company har saal kitni free counselling sessions offer karti hai?",
+   "reference": "Four free counselling sessions per year.",
+   "language": "Roman Urdu",
+   "source_chunk": "698126fa18cf:2",
+   "doc_name": "remote_work_policy_v1.pdf",
+   "page": 2
+  },
+  {
+   "question": "کمپنی کے ڈیٹا تک رسائی کے لیے کون سی سیکیورٹی شرط لازمی ہے؟",
+   "reference": "Company data must only be accessed on company devices using the VPN.",
+   "language": "Urdu",
+   "source_chunk": "351e12a7a3c3:1",
+   "doc_name": "remote_work_policy_v2.pdf",
+   "page": 1
+  }
+ ],
+ "model": "gpt-4.1-mini",
+ "top_k": 6,
+ "results": [
+  {
+   "question": "Who built the Badshahi Mosque in Lahore and in which year?",
+   "reference": "The Badshahi Mosque in Lahore was built by the Mughal emperor Aurangzeb Alamgir in 1673.",
+   "language": "English",
+   "source_chunk": "3a728374bc10:0",
+   "doc_name": "urdu_lahore.pdf",
+   "page": 1,
+   "answer": "The Badshahi Mosque in Lahore was built by the Mughal Emperor Aurangzeb Alamgir in the year 1673 [1].",
+   "detected_language": "English",
+   "retrieved": [
+    {
+     "doc_name": "urdu_lahore.pdf",
+     "page": 1,
+     "chunk_id": "3a728374bc10:0"
+    },
+    {
+     "doc_name": "urdu_agriculture.docx",
+     "page": 1,
+     "chunk_id": "4d2e1904a54e:2"
+    },
+    {
+     "doc_name": "urdu_agriculture.docx",
+     "page": 1,
+     "chunk_id": "4d2e1904a54e:3"
+    },
+    {
+     "doc_name": "urdu_lahore.pdf",
+     "page": 1,
+     "chunk_id": "3a728374bc10:1"
+    },
+    {
+     "doc_name": "scanned_minutes.pdf",
+     "page": 1,
+     "chunk_id": "f22b7ce3604d:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:0"
+    }
+   ],
+   "hit": true,
+   "rank": 1,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 1.0,
+   "latency_s": 4.04,
+   "verdict": "The answer correctly identifies Aurangzeb Alamgir as the builder of the Badshahi Mosque in 1673, fully supported by the source, though some retrieved documents are unrelated to the question."
+  },
+  {
+   "question": "Data Science course mein Ayesha Khan ne final exam mein kitne marks hasil kiye?",
+   "reference": "85",
+   "language": "Roman Urdu",
+   "source_chunk": "ffdd423f3279:0",
+   "doc_name": "course_grades.csv",
+   "page": 1,
+   "answer": "Data Science course mein Ayesha Khan ne final exam mein 85 marks hasil kiye hain [1].",
+   "detected_language": "Roman Urdu",
+   "retrieved": [
+    {
+     "doc_name": "course_grades.csv",
+     "page": 1,
+     "chunk_id": "ffdd423f3279:0"
+    },
+    {
+     "doc_name": "solar_energy_report.pdf",
+     "page": 1,
+     "chunk_id": "38321549982a:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:1"
+    },
+    {
+     "doc_name": "hostel_rules_roman_urdu.txt",
+     "page": 1,
+     "chunk_id": "4c239d3ace37:0"
+    }
+   ],
+   "hit": true,
+   "rank": 1,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 1.0,
+   "latency_s": 3.8,
+   "verdict": "The answer correctly and fully states Ayesha Khan's final exam marks in Data Science, accurately citing the relevant source, though most retrieved documents are unrelated to the question."
+  },
+  {
+   "question": "Nimbus Technologies میں ریموٹ ورک کے لیے انٹرنز کو کتنے دن کی اجازت ہے؟",
+   "reference": "Interns are eligible for one remote day per week.",
+   "language": "Urdu",
+   "source_chunk": "351e12a7a3c3:0",
+   "doc_name": "remote_work_policy_v2.pdf",
+   "page": 1,
+   "answer": "Nimbus Technologies میں انٹرنز کو ایک ہفتے میں ایک دن ریموٹ ورک کرنے کی اجازت ہے [1]۔ \n\nتفصیل:\n- ورژن 2.0 کے مطابق، انٹرنز کو ایک ریموٹ دن فی ہفتہ دیا جاتا ہے [1]۔\n- ورژن 1.0 میں انٹرنز کو ریموٹ ورک کی اجازت نہیں تھی [2]۔ \n\nلہٰذا، موجودہ پالیسی (ورژن 2.0) کے تحت انٹرنز کو ایک دن ریموٹ ورک کی اجازت ہے۔",
+   "detected_language": "Urdu",
+   "retrieved": [
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 2,
+     "chunk_id": "698126fa18cf:2"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 2,
+     "chunk_id": "351e12a7a3c3:2"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:1"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:1"
+    }
+   ],
+   "hit": true,
+   "rank": 1,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 1.0,
+   "latency_s": 4.96,
+   "verdict": "The answer is fully accurate, well-supported by the sources, directly addresses the question, and cites the sources correctly."
+  },
+  {
+   "question": "What percentage of Pakistan's workforce is employed in agriculture?",
+   "reference": "Approximately 37 percent of Pakistan's workforce is employed in agriculture.",
+   "language": "English",
+   "source_chunk": "4d2e1904a54e:0",
+   "doc_name": "urdu_agriculture.docx",
+   "page": 1,
+   "answer": "The percentage of Pakistan's workforce employed in agriculture is 37% [3].",
+   "detected_language": "English",
+   "retrieved": [
+    {
+     "doc_name": "solar_energy_report.pdf",
+     "page": 1,
+     "chunk_id": "38321549982a:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:0"
+    },
+    {
+     "doc_name": "urdu_agriculture.docx",
+     "page": 1,
+     "chunk_id": "4d2e1904a54e:0"
+    },
+    {
+     "doc_name": "urdu_agriculture.docx",
+     "page": 1,
+     "chunk_id": "4d2e1904a54e:1"
+    },
+    {
+     "doc_name": "urdu_agriculture.docx",
+     "page": 1,
+     "chunk_id": "4d2e1904a54e:3"
+    },
+    {
+     "doc_name": "urdu_lahore.pdf",
+     "page": 1,
+     "chunk_id": "3a728374bc10:1"
+    }
+   ],
+   "hit": true,
+   "rank": 3,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 1.0,
+   "latency_s": 3.42,
+   "verdict": "The answer correctly states that 37% of Pakistan's workforce is employed in agriculture, fully supported by source [3], and directly addresses the question with appropriate citation, though some retrieved documents are unrelated."
+  },
+  {
+   "question": "Company har saal kitni free counselling sessions offer karti hai?",
+   "reference": "Four free counselling sessions per year.",
+   "language": "Roman Urdu",
+   "source_chunk": "698126fa18cf:2",
+   "doc_name": "remote_work_policy_v1.pdf",
+   "page": 2,
+   "answer": "Nimbus Technologies har saal 6 free counselling sessions offer karti hai apne wellbeing partner ke zariye [5].",
+   "detected_language": "Roman Urdu",
+   "retrieved": [
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:1"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 2,
+     "chunk_id": "698126fa18cf:2"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 2,
+     "chunk_id": "351e12a7a3c3:2"
+    },
+    {
+     "doc_name": "hostel_rules_roman_urdu.txt",
+     "page": 1,
+     "chunk_id": "4c239d3ace37:0"
+    }
+   ],
+   "hit": true,
+   "rank": 4,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 0.0,
+   "latency_s": 3.22,
+   "verdict": "The answer correctly states that the company offers 6 free counselling sessions per year, fully supported by the cited source and directly addressing the question."
+  },
+  {
+   "question": "کمپنی کے ڈیٹا تک رسائی کے لیے کون سی سیکیورٹی شرط لازمی ہے؟",
+   "reference": "Company data must only be accessed on company devices using the VPN.",
+   "language": "Urdu",
+   "source_chunk": "351e12a7a3c3:1",
+   "doc_name": "remote_work_policy_v2.pdf",
+   "page": 1,
+   "answer": "کمپنی کے ڈیٹا تک رسائی کے لیے لازمی شرط یہ ہے کہ ڈیٹا صرف کمپنی کے آلات پر VPN کے ذریعے ہی حاصل کیا جائے۔ پبلک وائی فائی استعمال کرنے کی صورت میں بھی VPN فعال ہونا ضروری ہے۔ اگر کوئی آلہ گم ہو جائے یا چوری ہو جائے تو اسے IT کو فوراً رپورٹ کرنا لازمی ہے۔ مزید برآں، ورژن 2.0 کے مطابق تمام اکاؤنٹس کے لیے ملٹی فیکٹر آتھنٹیکیشن لازمی ہے [1][2][3]۔",
+   "detected_language": "Urdu",
+   "retrieved": [
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 1,
+     "chunk_id": "698126fa18cf:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v2.pdf",
+     "page": 1,
+     "chunk_id": "351e12a7a3c3:1"
+    },
+    {
+     "doc_name": "course_grades.csv",
+     "page": 1,
+     "chunk_id": "ffdd423f3279:0"
+    },
+    {
+     "doc_name": "remote_work_policy_v1.pdf",
+     "page": 2,
+     "chunk_id": "698126fa18cf:2"
+    },
+    {
+     "doc_name": "hostel_rules_roman_urdu.txt",
+     "page": 1,
+     "chunk_id": "4c239d3ace37:0"
+    }
+   ],
+   "hit": true,
+   "rank": 3,
+   "faithfulness": 1.0,
+   "answer_relevance": 1.0,
+   "citation_accuracy": 1.0,
+   "correctness": 0.9,
+   "latency_s": 4.93,
+   "verdict": "The answer is fully supported by the sources, directly addresses the question, and cites the documents accurately."
+  }
+ ],
+ "summary": {
+  "questions": 6,
+  "hit_rate": 1.0,
+  "mrr": 0.653,
+  "faithfulness": 1.0,
+  "answer_relevance": 1.0,
+  "citation_accuracy": 1.0,
+  "correctness": 0.817,
+  "avg_latency_s": 4.062
+ },
+ "progress": {
+  "done": 6,
+  "total": 6
+ },
+ "started_at": 1797367556.214095,
+ "finished_at": 1797367596.730072
+}

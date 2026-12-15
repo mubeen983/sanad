@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanad — Ask your documents</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317181C'/><path d='M10 8h9l4 4v12H10z' fill='%23fff'/><rect x='13' y='15' width='7' height='2' rx='1' fill='%232F5BD3'/><rect x='13' y='19' width='5' height='2' rx='1' fill='%23B9BCC4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("sanad.theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <style>
+    html, body { overflow: auto; }
+    .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .gate-card { width: min(400px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 26px 24px; box-shadow: var(--shadow-pop); }
+    .gate-card .brand-mark { width: 36px; height: 36px; margin-bottom: 18px; }
+    .gate-card h1 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+    .gate-card p { color: var(--muted); margin: 0 0 20px; font-size: 13.5px; line-height: 1.55; }
+    .gate-card label { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-2); margin-bottom: 6px; }
+    .gate-card input { width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--panel); font-size: 15px; outline: none; }
+    .gate-card input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .gate-card .btn { width: 100%; justify-content: center; margin-top: 14px; padding: 10px; font-size: 14px; }
+    .gate-err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; }
+    .gate-foot { text-align: center; color: var(--faint); font-size: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="gate">
+    <form class="gate-card" id="gate">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="bm-bg"/><path d="M10 8h9l4 4v12H10z" class="bm-page"/><rect x="13" y="15" width="7" height="2" rx="1" class="bm-line1"/><rect x="13" y="19" width="5" height="2" rx="1" class="bm-line2"/></svg>
+      <h1>Sanad</h1>
+      <p>AI-powered document question answering. Ask questions about PDFs and documents in English, Urdu or Roman Urdu, and get answers with exact page references.</p>
+      <label for="code">Access code</label>
+      <input id="code" type="password" autocomplete="current-password" required autofocus>
+      <button class="btn primary" type="submit">Open the app</button>
+      <div class="gate-err" id="err" role="alert"></div>
+      <div class="gate-foot">Abdullah Imran &amp; Mubeen Tariq</div>
+    </form>
+  </main>
+  <script>
+    document.getElementById("gate").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("err"), btn = e.target.querySelector("button");
+      err.textContent = ""; btn.disabled = true; btn.textContent = "Checking…";
+      try {
+        const res = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: document.getElementById("code").value }) });
+        if (res.ok) { location.reload(); return; }
+        err.textContent = (await res.json()).error || "That access code is not correct.";
+      } catch { err.textContent = "Cannot reach the server. Try again."; }
+      btn.disabled = false; btn.textContent = "Open the app";
+    });
+  </script>
+</body>
+</html>

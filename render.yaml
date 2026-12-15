@@ -1,0 +1,17 @@
+# One-click setup for Render (free plan): New + > Blueprint > choose this repository.
+services:
+  - type: web
+    name: sanad
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: RATE_LIMIT_QUESTIONS_PER_HOUR
+        value: "40"
+      - key: RATE_LIMIT_UPLOADS_PER_HOUR
+        value: "15"
